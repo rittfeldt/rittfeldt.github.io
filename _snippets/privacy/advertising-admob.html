@@ -1,0 +1,19 @@
+<!-- Privacy: apps with Google AdMob ads. Also:
+     - change the "In short" line (no "no ads"/"no tracking"), and the Third parties section
+       to name Google's Mobile Ads SDK and User Messaging Platform;
+     - list the consent choices under "Data stored on your device";
+     - App Store Connect → App Privacy: declare what the SDK collects (Google's
+       "Prepare for Apple's App Store data disclosure requirements" page lists it);
+     - check Google's EU consent requirements (UMP / IAB TCF) are still met. -->
+    <h2>Advertising</h2>
+    <p>{{APP_NAME}} shows ads from Google AdMob{{WHEN_ADS_ARE_SHOWN — e.g. ": occasionally between games, and when you choose to watch an ad to continue a game"}}. To deliver and measure ads and to prevent fraud, the Google Mobile Ads SDK may collect:</p>
+    <ul>
+      <li>your IP address, which can be used to estimate your approximate location,</li>
+      <li>device and app information, such as device model, operating system version and app version,</li>
+      <li>information about the ads you see and tap,</li>
+      <li>crash and performance data related to ads,</li>
+      <li>your device's advertising identifier (IDFA) – only if you allow tracking.</li>
+    </ul>
+    <p>The first time you open the app, iOS asks whether {{APP_NAME}} may track you. If you choose "Ask App Not to Track", the advertising identifier is not shared and ads are less personalized; the app works exactly the same either way. You can change this at any time in the iOS Settings app under Privacy &amp; Security → Tracking.</p>
+    <p>In the EU, EEA, UK and other regions where it's required, you are also asked for consent through Google's consent form before ads are shown. You can review or change your choices at any time in {{WHERE — e.g. "the app's Settings → Ad Settings"}}.</p>
+    <p>Google processes this data under its own privacy policy. Read more about <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a> and <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>

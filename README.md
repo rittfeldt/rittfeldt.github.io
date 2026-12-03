@@ -1,0 +1,69 @@
+# Rittfeldt Apps – support and privacy pages
+
+All apps' support and privacy pages in one repo, published with GitHub Pages as the user site
+`https://rittfeldt.github.io/`. Each app has its own folder, so the URLs are the same as when
+every app had its own repo:
+
+| App | Support URL | Privacy Policy URL | Earns money with |
+|---|---|---|---|
+| Combo Comb | `https://rittfeldt.github.io/combo-comb/support.html` | `…/combo-comb/privacy.html` | AdMob + Remove Ads (one-time) |
+| Flipole | `https://rittfeldt.github.io/flipole/support.html` | `…/flipole/privacy.html` | – |
+| Great TV Remote | `https://rittfeldt.github.io/Great-TV-Remote/support.html` | `…/Great-TV-Remote/privacy.html` | Pro (in-app purchase) |
+| Ripple | `https://rittfeldt.github.io/Ripple/support.html` | `…/Ripple/privacy.html` | Pro (one-time) |
+| Skyfable | `https://rittfeldt.github.io/skyfable/support.html` | `…/skyfable/privacy.html` | Pro (subscription + Lifetime) |
+| Worst Weather | `https://rittfeldt.github.io/worst-weather/support.html` | `…/worst-weather/privacy.html` | Pro (subscription + one-time) |
+
+Folder names are case-sensitive on GitHub Pages (`Ripple`, `Great-TV-Remote`) – they must
+match the URLs entered in App Store Connect exactly.
+
+## Conventions
+
+- Language: English.
+- Folder name: lowercase, hyphenated app name (`flipole`, `worst-weather`).
+- Contact: one shared address for all apps, `rittfeldtapps@icloud.com`.
+- Files per app: `index.html`, `support.html`, `privacy.html`, `style.css` (the app's colors).
+- The privacy policy describes what the app *actually* does – check the code for network calls,
+  permissions, third-party SDKs and what is stored on device. Keep it consistent with the
+  App Privacy answers in App Store Connect.
+- The support FAQ is written from the app's real UI (where settings live, what buttons are called).
+- Folders starting with `_` are not published (GitHub Pages' Jekyll skips them).
+
+## What differs between apps
+
+The base is `_template/`. Add the ready-made sections from `_snippets/` that apply:
+
+| App has… | Privacy policy (`_snippets/privacy/`) | Support page (`_snippets/support/`) | Also |
+|---|---|---|---|
+| AdMob ads | `advertising-admob.html` | `ads.html` | ATT prompt + Google UMP consent in the app; larger App Privacy answers in App Store Connect |
+| One-time purchase | `purchase-one-time.html` | `restore-purchases.html`, `refunds.html` | Restore Purchases button in the app |
+| Subscription | `subscription.html` | `restore-purchases.html`, `subscriptions.html` | Terms of Use (EULA) + Privacy Policy links next to the purchase in the app, and Terms of Use in the App Store description |
+| Location / weather | `location-weather.html` | – | |
+| Widgets / App Group | `on-device-widgets.html` | – | |
+| Local network | `local-network.html` | – | |
+| Notifications / Live Activities | `notifications-local.html` | – | |
+
+Snippets contain `{{…}}` placeholders to fill in. They're copied in, not included, so
+each page stays plain HTML.
+
+## New app
+
+1. `cp -R _template <folder-name>` and fill in every `{{…}}` placeholder, adding snippets as above;
+   adjust the colors in `<folder-name>/style.css`.
+2. Add the app to `index.html` and the table above.
+3. `./publish.sh` checks for leftover placeholders, commits and pushes.
+4. Paste into App Store Connect:
+   - Support URL: `https://rittfeldt.github.io/<folder-name>/support.html`
+   - Privacy Policy URL: `https://rittfeldt.github.io/<folder-name>/privacy.html`
+   - Marketing URL (optional): `https://rittfeldt.github.io/<folder-name>/`
+
+## Moving from the old per-app repos
+
+While an old repo (`rittfeldt/skyfable` etc.) still has GitHub Pages turned on, it takes
+precedence over the folder with the same name here. Switching an app over:
+
+1. Make sure the folder here is up to date.
+2. Turn off Pages for the old repo (repo → Settings → Pages → Unpublish, or
+   `gh api -X DELETE repos/rittfeldt/<repo>/pages`). The same URL is then served from this repo.
+3. Check the support and privacy URLs, then archive the old repo.
+
+No changes are needed in App Store Connect, because the URLs stay the same.

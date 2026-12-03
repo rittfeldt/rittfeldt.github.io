@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{APP_NAME}} – Privacy Policy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <p class="nav"><a href="index.html">{{APP_NAME}}</a> · <a href="support.html">Support</a></p>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: {{DATE}}</p>
+
+    <p>{{APP_NAME}} is {{WHAT_THE_APP_IS}}. In short: <strong>no accounts, no tracking, no ads and no analytics.</strong></p>
+
+    <h2>Data we collect</h2>
+    <p>{{DATA_COLLECTED — "None." if nothing leaves the device}}</p>
+
+    <!-- Add a section per permission or online service the app uses: what is sent, where, and how
+         to turn it off. Ready-made sections in ../_snippets/privacy/ (advertising-admob,
+         location-weather, local-network, notifications-local). If the app uses ads, change the
+         "In short" line above too. -->
+
+    <!-- Apps with widgets/extensions: use ../_snippets/privacy/on-device-widgets.html instead. -->
+    <h2>Data stored on your device</h2>
+    <p>{{LOCAL_DATA}} This data stays on your device and is deleted when you delete the app.</p>
+
+    <!-- Purchases: replace with ../_snippets/privacy/purchase-one-time.html or subscription.html.
+         Keep this generic text only if the app has no purchases yet. -->
+    <h2>Purchases</h2>
+    <p>If {{APP_NAME}} offers in-app purchases, they are handled entirely by Apple through the App Store. We never see your payment details.</p>
+
+    <h2>Third parties</h2>
+    <p>{{THIRD_PARTIES}} {{APP_NAME}} contains no third-party analytics, advertising or tracking code.</p>
+
+    <h2>Children</h2>
+    <p>{{APP_NAME}} does not knowingly collect personal information from anyone, including children.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the updated version will be published on this page with a new date.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about privacy? Email <a href="mailto:rittfeldtapps@icloud.com">rittfeldtapps@icloud.com</a>.</p>
+
+    <footer>© {{YEAR}} {{APP_NAME}} · <a href="support.html">Support</a></footer>
+  </main>
+</body>
+</html>
