@@ -79,4 +79,4 @@ Store Connect has the `rittfeldt.github.io` URLs. Both the Support URL and the P
 can only be changed with the app's next version (still the case for Ripple).
 
 Moved so far: Skyfable, Worst Weather, Flipole, Combo Comb. Left: Ripple (waiting for its next
-version), Great TV Remote (not released; has no old repo to retire).
+version), Great TV Remote (not released yet, so its old repo can be moved any time).
