@@ -8,7 +8,7 @@ every app had its own repo:
 |---|---|---|---|
 | Combo Comb | `https://rittfeldt.github.io/combo-comb/support.html` | `…/combo-comb/privacy.html` | AdMob + Remove Ads (one-time) |
 | Flipole | `https://rittfeldt.github.io/flipole/support.html` | `…/flipole/privacy.html` | – |
-| Great TV Remote | `https://rittfeldt.github.io/Great-TV-Remote/support.html` | `…/Great-TV-Remote/privacy.html` | Pro (in-app purchase) |
+| Great TV Remote | `https://rittfeldt.github.io/Great-TV-Remote/support.html` | `…/Great-TV-Remote/privacy.html` | Pro (one-time) – not yet released |
 | Ripple | `https://rittfeldt.github.io/Ripple/support.html` | `…/Ripple/privacy.html` | Pro (one-time) |
 | Skyfable | `https://rittfeldt.github.io/skyfable/support.html` | `…/skyfable/privacy.html` | Pro (subscription + Lifetime) |
 | Worst Weather | `https://rittfeldt.github.io/worst-weather/support.html` | `…/worst-weather/privacy.html` | Pro (subscription + one-time) |
@@ -66,4 +66,10 @@ precedence over the folder with the same name here. Switching an app over:
    `gh api -X DELETE repos/rittfeldt/<repo>/pages`). The same URL is then served from this repo.
 3. Check the support and privacy URLs, then archive the old repo.
 
-No changes are needed in App Store Connect, because the URLs stay the same.
+No changes are needed in App Store Connect for apps that use these `rittfeldt.github.io` URLs.
+
+Some apps were entered in App Store Connect with a GitHub file link instead, like
+`https://github.com/rittfeldt/Ripple/blob/main/privacy.html`. Those links point at the old repo
+itself, so keep that repo (archiving is fine – archived repos can still be read) until App
+Store Connect has the `rittfeldt.github.io` URL: the Privacy Policy URL can be changed at any
+time, the Support URL with the app's next version.
