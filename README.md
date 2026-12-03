@@ -78,6 +78,6 @@ itself, so keep that repo (archiving is fine – archived repos can still be rea
 Store Connect has the `rittfeldt.github.io` URLs. Both the Support URL and the Privacy Policy URL
 can only be changed with the app's next version (still the case for Ripple).
 
-Moved so far: Skyfable, Worst Weather, Flipole, Combo Comb, Great TV Remote. Left: Ripple
-(waiting for its next version). Great TV Remote's App Store Connect entry still has GitHub file
-links – change them before its first release, then archive its old repo.
+All apps are moved. Keep the old `Ripple` and `Great-TV-Remote` repos (archived is fine) until
+the App Store versions with the `rittfeldt.github.io` URLs are released – the current versions
+still link to GitHub file URLs in those repos.
