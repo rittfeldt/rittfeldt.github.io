@@ -75,5 +75,8 @@ No changes are needed in App Store Connect for apps that use these `rittfeldt.gi
 Some apps were entered in App Store Connect with a GitHub file link instead, like
 `https://github.com/rittfeldt/Ripple/blob/main/privacy.html`. Those links point at the old repo
 itself, so keep that repo (archiving is fine – archived repos can still be read) until App
-Store Connect has the `rittfeldt.github.io` URL: the Privacy Policy URL can be changed at any
-time, the Support URL with the app's next version.
+Store Connect has the `rittfeldt.github.io` URLs. Both the Support URL and the Privacy Policy URL
+can only be changed with the app's next version (still the case for Ripple).
+
+Moved so far: Skyfable, Worst Weather, Flipole, Combo Comb. Left: Ripple (waiting for its next
+version), Great TV Remote (not released; has no old repo to retire).
