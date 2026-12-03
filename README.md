@@ -62,9 +62,13 @@ While an old repo (`rittfeldt/skyfable` etc.) still has GitHub Pages turned on, 
 precedence over the folder with the same name here. Switching an app over:
 
 1. Make sure the folder here is up to date.
-2. Turn off Pages for the old repo (repo → Settings → Pages → Unpublish, or
-   `gh api -X DELETE repos/rittfeldt/<repo>/pages`). The same URL is then served from this repo.
-3. Check the support and privacy URLs, then archive the old repo.
+2. Remove Pages from the old repo: `gh api -X DELETE repos/rittfeldt/<repo>/pages`.
+   "Unpublish site" in the repo's settings is not enough – it stops the old site, but the path
+   stays reserved and gives 404 instead of this repo's folder.
+3. Rebuild this site: `gh api -X POST repos/rittfeldt/rittfeldt.github.io/pages/builds`.
+4. After a minute or two, check that `index.html`, `support.html`, `privacy.html` and `style.css`
+   under `https://rittfeldt.github.io/<folder>/` all respond and show the new content (pages
+   are cached for up to 10 minutes). Then archive the old repo.
 
 No changes are needed in App Store Connect for apps that use these `rittfeldt.github.io` URLs.
 
