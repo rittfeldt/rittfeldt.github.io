@@ -6,6 +6,7 @@ every app had its own repo:
 
 | App | Support URL | Privacy Policy URL | Earns money with |
 |---|---|---|---|
+| Clearopatra | `https://rittfeldt.github.io/clearopatra/support.html` | `…/clearopatra/privacy.html` | AdMob (between games only, no rewards) – not yet released |
 | Combo Comb | `https://rittfeldt.github.io/combo-comb/support.html` | `…/combo-comb/privacy.html` | AdMob + Remove Ads (one-time) |
 | Flipole | `https://rittfeldt.github.io/flipole/support.html` | `…/flipole/privacy.html` | – |
 | Great TV Remote | `https://rittfeldt.github.io/Great-TV-Remote/support.html` | `…/Great-TV-Remote/privacy.html` | Pro (one-time) – not yet released |
