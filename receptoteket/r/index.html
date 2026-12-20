@@ -4,88 +4,318 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A recipe for you – Receptoteket</title>
-  <meta name="description" content="Someone sent you a recipe from Receptoteket. Open it in the app.">
+  <meta name="description" content="Someone sent you a recipe from Receptoteket.">
   <meta name="robots" content="noindex">
   <meta name="apple-itunes-app" content="app-id=6848810743">
   <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Plum, like the app's default theme. */
+    :root {
+      --text: #2e2129;
+      --muted: #7d6873;
+      --accent: #9b3a68;
+      --accent-2: #5e8670;
+      --surface: #ffffff;
+      --background: #fbf6f8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --text: #f4ecf0;
+        --muted: #b8a3ae;
+        --accent: #d97aa6;
+        --accent-2: #8fb5a2;
+        --surface: #2a2126;
+        --background: #1d171a;
+      }
+    }
+    main { padding-top: 32px; }
+    .brand-small { font: 800 1.1em "New York", ui-serif, Georgia, serif; color: var(--accent); text-decoration: none; }
+    .photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; margin: 20px 0 8px; display: block; }
+    .recipe h1, #gone h1 { font-family: "New York", ui-serif, Georgia, serif; font-size: 2em; line-height: 1.2; margin: 16px 0 4px; }
+    .meta { color: var(--muted); margin: 0 0 4px; }
+    .summary { margin: 12px 0 0; }
+    .panel { background: var(--surface); border-radius: 22px; padding: 18px 22px; margin: 20px 0; }
+    .panel h2 { margin: 0 0 8px; font-size: 1.15em; }
+    .panel h3 { margin: 14px 0 4px; font-size: 0.95em; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .ingredients { list-style: none; padding: 0; margin: 0; }
+    .ingredients li { padding: 7px 0; border-bottom: 1px solid color-mix(in srgb, var(--muted) 18%, transparent); }
+    .ingredients li:last-child { border-bottom: 0; }
+    .steps { padding-left: 1.4em; margin: 0; }
+    .steps li { margin: 0 0 12px; padding-left: 4px; }
+    .steps li::marker { color: var(--accent); font-weight: 700; }
+    .steps b { color: var(--accent); font-weight: 600; }
+    .tags span { display: inline-block; font-size: 0.85em; padding: 3px 10px; margin: 6px 6px 0 0; border-radius: 999px;
+                 background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
+    .app { text-align: center; background: color-mix(in srgb, var(--accent) 9%, transparent); }
+    .app p { margin: 4px 0 10px; }
+    .source { font-size: 0.9em; }
+    [hidden] { display: none !important; }
+  </style>
 </head>
 <body>
-  <!-- A recipe link from the app's Send Recipe. The recipe itself is only shown in the app; this
-       page shows what the link says (title, sender, end date) and how to open it. -->
+  <!-- A recipe link from the app's Send Recipe. The recipe is read from Receptoteket's public
+       CloudKit database (record type SharedRecipe) and shown here until its link expires. -->
   <main>
-    <h1 class="brand">Receptoteket</h1>
-    <div class="card">
-      <p class="nav" id="intro">A recipe for you</p>
-      <h2 id="title">A recipe</h2>
-      <p class="nav" id="details"></p>
-    </div>
-    <p id="explain">Open the recipe in Receptoteket to see it and save it to your own recipes.</p>
-    <p>
-      <a class="button" id="open" href="#">Open in Receptoteket</a>
-      <a class="button secondary" id="get" href="https://apps.apple.com/app/id6848810743">Get the App</a>
-    </p>
-    <p class="nav" id="hint">Don't have the app? Get it first, then tap the link you got again.</p>
+    <a class="brand-small" href="../index.html">Receptoteket</a>
+
+    <p id="loading" class="meta" style="margin-top:24px">…</p>
+
+    <article class="recipe" id="recipe" hidden>
+      <img class="photo" id="photo" alt="" hidden>
+      <p class="meta" id="intro"></p>
+      <h1 id="title"></h1>
+      <p class="meta" id="facts"></p>
+      <div class="tags" id="tags"></div>
+      <p class="summary" id="summary" hidden></p>
+
+      <section class="panel app">
+        <p id="app-text"></p>
+        <a class="button" id="open" href="#"></a>
+        <a class="button secondary" id="get" href="https://apps.apple.com/app/id6848810743"></a>
+      </section>
+
+      <section class="panel" id="ingredients-panel" hidden>
+        <h2 id="ingredients-title"></h2>
+        <div id="ingredients"></div>
+      </section>
+      <section class="panel" id="steps-panel" hidden>
+        <h2 id="steps-title"></h2>
+        <div id="steps"></div>
+      </section>
+      <section class="panel" id="notes-panel" hidden>
+        <h2 id="notes-title"></h2>
+        <p id="notes" style="white-space:pre-line;margin:0"></p>
+      </section>
+      <p class="meta source" id="source" hidden></p>
+      <p class="meta" id="until"></p>
+    </article>
+
+    <article id="gone" hidden>
+      <h1 id="gone-title"></h1>
+      <p id="gone-text"></p>
+      <p><a class="button" id="gone-get" href="https://apps.apple.com/app/id6848810743"></a></p>
+    </article>
+
     <footer><a href="../index.html">Receptoteket</a> · <a href="../privacy.html" id="privacy">Privacy Policy</a></footer>
   </main>
   <script>
     (function () {
+      // A read-only API token for the public database (CloudKit Console → Tokens & Keys → API Tokens).
+      // While it's empty, the page shows only what the link itself says.
+      var TOKEN = "";
+      var CONTAINER = "iCloud.com.rittfeldt.Receptoteket";
+
       var params = new URLSearchParams(location.search);
       var id = params.get("id") || "";
-      var title = params.get("t");
-      var by = params.get("by");
-      var exp = params.get("exp");
+      var linkTitle = params.get("t");
+      var linkBy = params.get("by");
       var sv = (navigator.language || "").toLowerCase().indexOf("sv") === 0;
+      function minutes(m) { return m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + (m % 60) + " min" : ""); }
       var text = sv ? {
-        page: "Ett recept till dig – Receptoteket",
-        intro: by ? by + " har skickat ett recept" : "Ett recept till dig",
-        title: "Ett recept",
-        until: "Länken fungerar till ",
-        expired: "Länken har gått ut.",
-        explain: "Öppna receptet i Receptoteket för att se det och spara det bland dina egna recept.",
-        open: "Öppna i Receptoteket",
-        get: "Hämta appen",
-        hint: "Har du inte appen? Hämta den först och tryck sedan på länken du fick igen.",
-        privacy: "Integritetspolicy",
-        locale: "sv-SE"
+        fallbackTitle: "Ett recept",
+        intro: function (by) { return by ? by + " har skickat ett recept till dig" : "Ett recept till dig"; },
+        ingredients: "Ingredienser", steps: "Gör så här", notes: "Anteckningar",
+        portions: function (n, unit) { return n + " " + (unit || "portioner"); },
+        app: "I appen kan du spara receptet, ändra antalet portioner och se mängderna direkt i varje steg.",
+        open: "Öppna i appen", get: "Hämta appen",
+        source: "Ursprungligen från ", until: "Länken fungerar till ",
+        goneTitle: "Receptet delas inte längre",
+        goneText: "Länken har gått ut, eller så har den som skickade den slutat dela receptet. Be om en ny länk.",
+        privacy: "Integritetspolicy", locale: "sv-SE"
       } : {
-        page: "A recipe for you – Receptoteket",
-        intro: by ? by + " sent you a recipe" : "A recipe for you",
-        title: "A recipe",
-        until: "The link works until ",
-        expired: "This link has expired.",
-        explain: "Open the recipe in Receptoteket to see it and save it to your own recipes.",
-        open: "Open in Receptoteket",
-        get: "Get the App",
-        hint: "Don't have the app? Get it first, then tap the link you got again.",
-        privacy: "Privacy Policy",
-        locale: "en-US"
+        fallbackTitle: "A recipe",
+        intro: function (by) { return by ? by + " sent you a recipe" : "A recipe for you"; },
+        ingredients: "Ingredients", steps: "Steps", notes: "Notes",
+        portions: function (n, unit) { return n + " " + (unit || "servings"); },
+        app: "In the app you can save the recipe, change the number of servings and see the amounts right in each step.",
+        open: "Open in the App", get: "Get the App",
+        source: "Originally from ", until: "The link works until ",
+        goneTitle: "This Recipe Is No Longer Shared",
+        goneText: "The link has expired, or the person who sent it stopped sharing the recipe. Ask them for a new link.",
+        privacy: "Privacy Policy", locale: "en-US"
       };
       if (sv) document.documentElement.lang = "sv";
-      document.title = text.page;
-      document.getElementById("intro").textContent = text.intro;
-      document.getElementById("title").textContent = title || text.title;
-      document.getElementById("explain").textContent = text.explain;
-      document.getElementById("open").textContent = text.open;
-      document.getElementById("get").textContent = text.get;
-      document.getElementById("hint").textContent = text.hint;
-      document.getElementById("privacy").textContent = text.privacy;
 
-      if (exp && /^\d{4}-\d{2}-\d{2}$/.test(exp)) {
-        var date = new Date(exp + "T12:00:00");
-        var details = document.getElementById("details");
-        var endOfDay = new Date(exp + "T23:59:59");
-        details.textContent = endOfDay < new Date()
-          ? text.expired
-          : text.until + date.toLocaleDateString(text.locale, { day: "numeric", month: "long", year: "numeric" });
-      }
+      function $(id) { return document.getElementById(id); }
+      function setText(id, value) { $(id).textContent = value; }
+      setText("privacy", text.privacy);
+      setText("app-text", text.app);
+      setText("open", text.open);
+      setText("get", text.get);
+      setText("ingredients-title", text.ingredients);
+      setText("steps-title", text.steps);
+      setText("notes-title", text.notes);
+      setText("gone-title", text.goneTitle);
+      setText("gone-text", text.goneText);
+      setText("gone-get", text.get);
 
+      var valid = /^[0-9A-Fa-f-]{36}$/.test(id);
       // Opens the app directly when it's installed (a universal link from a web page doesn't).
-      var open = document.getElementById("open");
-      if (/^[0-9A-Fa-f-]{36}$/.test(id)) {
-        open.href = "receptoteket://r?id=" + encodeURIComponent(id);
-      } else {
-        open.style.display = "none";
+      if (valid) $("open").href = "receptoteket://r?id=" + encodeURIComponent(id);
+      else $("open").hidden = true;
+
+      function gone() {
+        $("loading").hidden = true;
+        $("gone").hidden = false;
+        document.title = text.goneTitle + " – Receptoteket";
       }
+
+      // Without the database, the page shows what the link itself says.
+      function fromLink() {
+        $("loading").hidden = true;
+        $("recipe").hidden = false;
+        setText("intro", text.intro(linkBy));
+        setText("title", linkTitle || text.fallbackTitle);
+        document.title = (linkTitle || text.fallbackTitle) + " – Receptoteket";
+      }
+
+      function value(fields, key) { return fields[key] ? fields[key].value : null; }
+
+      // Bytes fields hold the app's JSON, base64-encoded.
+      function json(fields, key) {
+        var raw = value(fields, key);
+        if (!raw) return [];
+        try {
+          var bytes = Uint8Array.from(atob(raw), function (c) { return c.charCodeAt(0); });
+          return JSON.parse(new TextDecoder().decode(bytes)) || [];
+        } catch (e) { return []; }
+      }
+
+      function heading(parent, label) {
+        var h = document.createElement("h3");
+        h.textContent = label;
+        parent.appendChild(h);
+      }
+
+      function show(fields) {
+        var expires = value(fields, "expiresAt");
+        if (expires && expires < Date.now()) { gone(); return; }
+        $("loading").hidden = true;
+        $("recipe").hidden = false;
+
+        var title = value(fields, "title") || linkTitle || text.fallbackTitle;
+        document.title = title + " – Receptoteket";
+        setText("title", title);
+        setText("intro", text.intro(value(fields, "sharedBy") || linkBy));
+
+        var facts = [];
+        var yieldCount = value(fields, "baseYield");
+        if (yieldCount) facts.push(text.portions(Math.round(yieldCount * 10) / 10, value(fields, "yieldUnit")));
+        var total = value(fields, "totalMinutes") || ((value(fields, "prepMinutes") || 0) + (value(fields, "cookMinutes") || 0));
+        if (total) facts.push(minutes(total));
+        setText("facts", facts.join(" · "));
+
+        (value(fields, "tags") || []).forEach(function (tag) {
+          var span = document.createElement("span");
+          span.textContent = tag;
+          $("tags").appendChild(span);
+        });
+
+        var summary = value(fields, "summary");
+        if (summary) { setText("summary", summary); $("summary").hidden = false; }
+
+        var image = value(fields, "image");
+        if (image && image.downloadURL) {
+          $("photo").src = image.downloadURL.replace("${f}", "recipe.jpg");
+          $("photo").hidden = false;
+        }
+
+        // Ingredients, under their group headings.
+        var ingredients = json(fields, "ingredients");
+        if (!ingredients.length) {
+          ingredients = (value(fields, "originalIngredientLines") || []).map(function (line) { return { originalText: line }; });
+        }
+        if (ingredients.length) {
+          var box = $("ingredients"), list = null, group;
+          ingredients.forEach(function (item) {
+            if (!list || (item.group || null) !== group) {
+              group = item.group || null;
+              if (group) heading(box, group);
+              list = document.createElement("ul");
+              list.className = "ingredients";
+              box.appendChild(list);
+            }
+            var li = document.createElement("li");
+            li.textContent = item.originalText || item.name || "";
+            list.appendChild(li);
+          });
+          $("ingredients-panel").hidden = false;
+        }
+
+        // Steps, with the ingredients they mention in the accent color.
+        var steps = json(fields, "steps");
+        if (!steps.length) {
+          steps = (value(fields, "originalInstructionLines") || []).map(function (line) { return { text: line }; });
+        }
+        if (steps.length) {
+          var stepBox = $("steps"), ol = null, section = null, count = 0;
+          steps.forEach(function (step) {
+            if (!ol || (step.section && step.section !== section)) {
+              if (step.section) { section = step.section; heading(stepBox, section.replace(/:$/, "")); }
+              ol = document.createElement("ol");
+              ol.className = "steps";
+              ol.start = count + 1;
+              stepBox.appendChild(ol);
+            }
+            var li = document.createElement("li");
+            var stepText = step.text || "";
+            // Ranges are in UTF-16 code units, like JavaScript strings.
+            var ranges = (step.usages || []).map(function (u) { return u.range; })
+              .filter(function (r) { return r && r.location >= 0 && r.length > 0 && r.location + r.length <= stepText.length; })
+              .sort(function (a, b) { return a.location - b.location; });
+            var at = 0;
+            ranges.forEach(function (r) {
+              if (r.location < at) return;
+              li.appendChild(document.createTextNode(stepText.slice(at, r.location)));
+              var b = document.createElement("b");
+              b.textContent = stepText.slice(r.location, r.location + r.length);
+              li.appendChild(b);
+              at = r.location + r.length;
+            });
+            li.appendChild(document.createTextNode(stepText.slice(at)));
+            ol.appendChild(li);
+            count += 1;
+          });
+          $("steps-panel").hidden = false;
+        }
+
+        var notes = value(fields, "notes");
+        if (notes) { setText("notes", notes); $("notes-panel").hidden = false; }
+
+        var source = value(fields, "sourceURL");
+        if (source && /^https?:\/\//.test(source)) {
+          var a = document.createElement("a");
+          a.href = source;
+          a.rel = "noopener nofollow";
+          try { a.textContent = new URL(source).hostname.replace(/^www\./, ""); } catch (e) { a.textContent = source; }
+          $("source").appendChild(document.createTextNode(text.source));
+          $("source").appendChild(a);
+          $("source").hidden = false;
+        }
+
+        if (expires) {
+          setText("until", text.until + new Date(expires).toLocaleDateString(text.locale, { day: "numeric", month: "long", year: "numeric" }));
+        }
+      }
+
+      if (!valid) { gone(); return; }
+      if (!TOKEN) { fromLink(); return; }
+
+      var url = "https://api.apple-cloudkit.com/database/1/" + CONTAINER + "/production/public/records/lookup?ckAPIToken=" +
+        encodeURIComponent(TOKEN);
+      fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ records: [{ recordName: id }] })
+      }).then(function (response) {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json();
+      }).then(function (data) {
+        var record = data.records && data.records[0];
+        if (!record || record.serverErrorCode === "NOT_FOUND") { gone(); return; }
+        if (record.serverErrorCode || !record.fields) throw new Error(record.serverErrorCode);
+        show(record.fields);
+      }).catch(function () { fromLink(); });
     })();
   </script>
 </body>
