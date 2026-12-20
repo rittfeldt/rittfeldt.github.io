@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["6RL5T9S6UV.com.rittfeldt.Receptoteket"],
+        "components": [
+          { "/": "/receptoteket/r/*", "comment": "Recipe links sent from Receptoteket" },
+          { "/": "/receptoteket/r", "comment": "Recipe links without a trailing slash" }
+        ]
+      }
+    ]
+  }
+}

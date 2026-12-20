@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A recipe for you – Receptoteket</title>
+  <meta name="description" content="Someone sent you a recipe from Receptoteket. Open it in the app.">
+  <meta name="robots" content="noindex">
+  <meta name="apple-itunes-app" content="app-id=6848810743">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <!-- A recipe link from the app's Send Recipe. The recipe itself is only shown in the app; this
+       page shows what the link says (title, sender, end date) and how to open it. -->
+  <main>
+    <h1 class="brand">Receptoteket</h1>
+    <div class="card">
+      <p class="nav" id="intro">A recipe for you</p>
+      <h2 id="title">A recipe</h2>
+      <p class="nav" id="details"></p>
+    </div>
+    <p id="explain">Open the recipe in Receptoteket to see it and save it to your own recipes.</p>
+    <p>
+      <a class="button" id="open" href="#">Open in Receptoteket</a>
+      <a class="button secondary" id="get" href="https://apps.apple.com/app/id6848810743">Get the App</a>
+    </p>
+    <p class="nav" id="hint">Don't have the app? Get it first, then tap the link you got again.</p>
+    <footer><a href="../index.html">Receptoteket</a> · <a href="../privacy.html" id="privacy">Privacy Policy</a></footer>
+  </main>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var id = params.get("id") || "";
+      var title = params.get("t");
+      var by = params.get("by");
+      var exp = params.get("exp");
+      var sv = (navigator.language || "").toLowerCase().indexOf("sv") === 0;
+      var text = sv ? {
+        page: "Ett recept till dig – Receptoteket",
+        intro: by ? by + " har skickat ett recept" : "Ett recept till dig",
+        title: "Ett recept",
+        until: "Länken fungerar till ",
+        expired: "Länken har gått ut.",
+        explain: "Öppna receptet i Receptoteket för att se det och spara det bland dina egna recept.",
+        open: "Öppna i Receptoteket",
+        get: "Hämta appen",
+        hint: "Har du inte appen? Hämta den först och tryck sedan på länken du fick igen.",
+        privacy: "Integritetspolicy",
+        locale: "sv-SE"
+      } : {
+        page: "A recipe for you – Receptoteket",
+        intro: by ? by + " sent you a recipe" : "A recipe for you",
+        title: "A recipe",
+        until: "The link works until ",
+        expired: "This link has expired.",
+        explain: "Open the recipe in Receptoteket to see it and save it to your own recipes.",
+        open: "Open in Receptoteket",
+        get: "Get the App",
+        hint: "Don't have the app? Get it first, then tap the link you got again.",
+        privacy: "Privacy Policy",
+        locale: "en-US"
+      };
+      if (sv) document.documentElement.lang = "sv";
+      document.title = text.page;
+      document.getElementById("intro").textContent = text.intro;
+      document.getElementById("title").textContent = title || text.title;
+      document.getElementById("explain").textContent = text.explain;
+      document.getElementById("open").textContent = text.open;
+      document.getElementById("get").textContent = text.get;
+      document.getElementById("hint").textContent = text.hint;
+      document.getElementById("privacy").textContent = text.privacy;
+
+      if (exp && /^\d{4}-\d{2}-\d{2}$/.test(exp)) {
+        var date = new Date(exp + "T12:00:00");
+        var details = document.getElementById("details");
+        var endOfDay = new Date(exp + "T23:59:59");
+        details.textContent = endOfDay < new Date()
+          ? text.expired
+          : text.until + date.toLocaleDateString(text.locale, { day: "numeric", month: "long", year: "numeric" });
+      }
+
+      // Opens the app directly when it's installed (a universal link from a web page doesn't).
+      var open = document.getElementById("open");
+      if (/^[0-9A-Fa-f-]{36}$/.test(id)) {
+        open.href = "receptoteket://r?id=" + encodeURIComponent(id);
+      } else {
+        open.style.display = "none";
+      }
+    })();
+  </script>
+</body>
+</html>

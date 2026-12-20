@@ -1,0 +1,2 @@
+# GitHub Pages skips dot-folders by default; universal links need .well-known.
+include: [".well-known"]
