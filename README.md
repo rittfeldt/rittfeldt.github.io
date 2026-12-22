@@ -10,7 +10,7 @@ every app had its own repo:
 | Combo Comb | `https://rittfeldt.github.io/combo-comb/support.html` | `…/combo-comb/privacy.html` | AdMob + Remove Ads (one-time) |
 | Flipole | `https://rittfeldt.github.io/flipole/support.html` | `…/flipole/privacy.html` | – |
 | Great TV Remote | `https://rittfeldt.github.io/Great-TV-Remote/support.html` | `…/Great-TV-Remote/privacy.html` | Pro (one-time) – not yet released |
-| Receptoteket | `https://rittfeldt.github.io/receptoteket/support.html` | `…/receptoteket/privacy.html` | – (not yet released; recipe links under `receptoteket/r/`, universal links in `.well-known/`) |
+| Receptoteket | `https://rittfeldt.github.io/receptoteket/support.html` | `…/receptoteket/privacy.html` | Pro (one-time) (not yet released; recipe links under `receptoteket/r/`, universal links in `.well-known/`) |
 | Ripple | `https://rittfeldt.github.io/Ripple/support.html` | `…/Ripple/privacy.html` | Pro (one-time) |
 | Skyfable | `https://rittfeldt.github.io/skyfable/support.html` | `…/skyfable/privacy.html` | Pro (subscription + Lifetime) |
 | Worst Weather | `https://rittfeldt.github.io/worst-weather/support.html` | `…/worst-weather/privacy.html` | Pro (subscription + one-time) |
