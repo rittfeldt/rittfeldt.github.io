@@ -13,6 +13,7 @@ every app had its own repo:
 | Receptoteket | `https://rittfeldt.github.io/receptoteket/support.html` | `…/receptoteket/privacy.html` | Pro (one-time) (not yet released; recipe links under `receptoteket/r/`, universal links in `.well-known/`) |
 | Ripple | `https://rittfeldt.github.io/Ripple/support.html` | `…/Ripple/privacy.html` | Pro (one-time) |
 | Skyfable | `https://rittfeldt.github.io/skyfable/support.html` | `…/skyfable/privacy.html` | Pro (subscription + Lifetime) |
+| swen won | `https://rittfeldt.github.io/swen-won/support.html` | `…/swen-won/privacy.html` | – (uses Private Cloud Compute for summaries) – not yet released |
 | Worst Weather | `https://rittfeldt.github.io/worst-weather/support.html` | `…/worst-weather/privacy.html` | Pro (subscription + one-time) |
 
 Folder names are case-sensitive on GitHub Pages (`Ripple`, `Great-TV-Remote`) – they must
